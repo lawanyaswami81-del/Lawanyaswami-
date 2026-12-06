@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio with Lawanya Swami</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF9F3; --ink:#1B1650; --muted:#4B4780; --indigo:#2A1F7A; --marigold:#F2A900;
+  --on-indigo:#FFF8E6; --line:#D9D4EE; --surface:#FFFFFF; --link:#2A1F7A;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E0B2B; --ink:#F4F1FF; --muted:#B9B3E6; --indigo:#1C1560; --marigold:#FFB81C;
+    --on-indigo:#FFF8E6; --line:#2E2780; --surface:#17124A; --link:#FFB81C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E0B2B; --ink:#F4F1FF; --muted:#B9B3E6; --indigo:#1C1560; --marigold:#FFB81C;
+  --on-indigo:#FFF8E6; --line:#2E2780; --surface:#17124A; --link:#FFB81C;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Figtree",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif;margin:0;line-height:1.05}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.25rem}
+
+.hero{background:var(--indigo);color:var(--on-indigo);padding:1.25rem 0 4rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;bottom:-70px;width:240px;height:240px;border-radius:50%;background:var(--marigold)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4rem;position:relative;z-index:1}
+.top nav{display:none;gap:1rem;flex-wrap:wrap;font-weight:500;font-size:.95rem}
+.top nav a{color:var(--on-indigo);text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--marigold);text-underline-offset:5px}
+#theme{background:transparent;border:2px solid var(--marigold);color:var(--on-indigo);border-radius:999px;padding:.35rem .9rem;font:600 .85rem "Figtree",sans-serif;cursor:pointer;min-height:40px}
+.hero h1{font-weight:800;font-size:clamp(3.4rem,15vw,8.5rem);letter-spacing:-.035em;position:relative;z-index:1}
+.hero p.tag{display:inline-block;margin:1.5rem 0 0;background:var(--marigold);color:#1B1650;font:700 1.15rem "Bricolage Grotesque",sans-serif;padding:.4rem 1rem;border-radius:6px;position:relative;z-index:1}
+.site-title{font:600 .95rem "Bricolage Grotesque",sans-serif}
+
+section{padding:3.5rem 0 0}
+h2{font-weight:800;font-size:clamp(2rem,6vw,3rem);letter-spacing:-.02em;margin-bottom:1.5rem;display:inline-block;border-bottom:6px solid var(--marigold);padding-bottom:.25rem}
+.intro{font-size:clamp(1.2rem,3.4vw,1.55rem);line-height:1.5;max-width:34em}
+
+.projects{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.projects li{background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--indigo);border-radius:10px;padding:1.1rem 1.25rem;display:grid;gap:.25rem}
+:root[data-theme="dark"] .projects li{border-left-color:var(--marigold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .projects li{border-left-color:var(--marigold)}}
+.projects h3{font-size:1.4rem}
+.projects p{margin:0;color:var(--muted)}
+.projects .yr{font:700 .95rem "Bricolage Grotesque",sans-serif;color:var(--ink)}
+
+.cols{display:grid;gap:2rem}
+.cols h3{font-size:1.25rem;margin-bottom:.6rem}
+ul.plain{margin:0;padding-left:1.1rem}
+ul.plain li{margin:.35rem 0}
+ul.plain li::marker{color:var(--marigold)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.chips li{background:var(--indigo);color:var(--on-indigo);padding:.35rem .85rem;border-radius:999px;font-weight:500;font-size:.95rem}
+
+.contact{margin-top:4rem;background:var(--indigo);color:var(--on-indigo);padding:3.5rem 0 3rem}
+.contact h2{border-color:var(--marigold)}
+.contact a.mail{display:inline-block;font:800 clamp(1.25rem,5.2vw,2.2rem)/1.2 "Bricolage Grotesque",sans-serif;color:var(--marigold);word-break:break-all}
+.contact p{margin:0 0 1rem;max-width:30em}
+footer{background:var(--indigo);color:var(--on-indigo);opacity:.9;padding:0 0 2rem;font-size:.9rem}
+footer .wrap{border-top:1px solid rgba(255,248,230,.25);padding-top:1.25rem}
+
+@media (min-width:700px){
+  .top nav{display:flex}
+  .wrap{padding:0 2rem}
+  .cols{grid-template-columns:1fr 1fr}
+  .cols .full{grid-column:1/-1}
+  .projects li{grid-template-columns:1fr auto;align-items:baseline;column-gap:1.5rem}
+  .projects p{grid-column:1}
+  .projects .yr{grid-row:1;grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <span class="site-title">Portfolio with Lawanya Swami</span>
+      <nav aria-label="Sections">
+        <a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch light or dark mode">Dark mode</button>
+    </div>
+    <h1>Lawanya Swami</h1>
+    <p class="tag">Class 11 student</p>
+  </div>
+</header>
+
+<main>
+  <section id="intro"><div class="wrap">
+    <h2>Hello</h2>
+    <p class="intro">I’m Lawanya, a Class 11 student who likes asking why things work the way they do. I’m curious about how science explains everyday life, how code can solve real problems, and how stories and numbers can change minds.</p>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <h2>Projects</h2>
+    <ul class="projects">
+      <li><h3>Rainwater Harvesting Model</h3><p>A working scale model that shows how our school could collect and reuse roof water.</p><span class="yr">2026</span></li>
+      <li><h3>Study Planner App</h3><p>A simple web app that turns exam dates into a daily revision schedule.</p><span class="yr">2025</span></li>
+      <li><h3>Neighbourhood Air Survey</h3><p>A student survey and charts comparing dust levels near roads and parks.</p><span class="yr">2024</span></li>
+    </ul>
+  </div></section>
+
+  <section id="achievements"><div class="wrap">
+    <h2>Achievements and activities</h2>
+    <div class="cols">
+      <div><h3>Competitions</h3><ul class="plain"><li>Inter-school Science Quiz, finalist</li><li>District Debate Championship, second place</li></ul></div>
+      <div><h3>Clubs</h3><ul class="plain"><li>Science Club, project lead</li><li>Literary Society, member</li></ul></div>
+      <div><h3>Certificates</h3><ul class="plain"><li>Python for Beginners, online course</li><li>First Aid and Safety workshop</li></ul></div>
+      <div><h3>Sports</h3><ul class="plain"><li>School badminton team</li><li>Morning running group</li></ul></div>
+    </div>
+  </div></section>
+
+  <section id="about"><div class="wrap">
+    <h2>About me</h2>
+    <div class="cols">
+      <div><h3>Subjects</h3><ul class="chips"><li>Physics</li><li>Chemistry</li><li>Mathematics</li><li>Computer Science</li><li>English</li></ul></div>
+      <div><h3>Skills</h3><ul class="chips"><li>Python</li><li>Public speaking</li><li>Research</li><li>Teamwork</li><li>Data charts</li></ul></div>
+      <div class="full"><h3>Interests</h3><ul class="chips"><li>Astronomy</li><li>Sketching</li><li>Reading fiction</li><li>Badminton</li><li>Sustainability</li></ul></div>
+    </div>
+  </div></section>
+</main>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>Want to talk about a project, a quiz team, or an idea? Send me an email.</p>
+  <a class="mail" href="mailto:lawanya.swami@example.com">lawanya.swami@example.com</a>
+</div></section>
+<footer><div class="wrap">© 2026 Lawanya Swami</div></footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('theme'),root=document.documentElement;
+  function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){btn.textContent=dark()?'Light mode':'Dark mode'}
+  try{var saved=localStorage.getItem('theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
+  label();
+  btn.addEventListener('click',function(){
+    var next=dark()?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+    label();
+  });
+})();
+</script>
+</body>
+</html>
