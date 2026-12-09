@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "lawanya-portfolio-v2";
+const CACHE_NAME = "lawanya-portfolio-v3";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
