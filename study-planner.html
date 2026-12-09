@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2A1F7A">
+<title>Study Planner | Lawanya Swami</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#FBF9F3;
+  --indigo:#2A1F7A;
+  --dark:#1B1650;
+  --gold:#F2A900;
+  --border:#D9D4EE;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'Figtree',sans-serif;
+  line-height:1.6;
+}
+header{
+  background:var(--indigo);
+  color:white;
+  padding:24px 20px 38px;
+}
+nav,.hero,.container,footer{
+  max-width:850px;
+  margin:auto;
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:700;
+}
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+  background:white;
+  border-radius:9px;
+}
+.back{
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+}
+.hero{padding-top:35px}
+.tag{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+h1,h2,h3{
+  font-family:'Bricolage Grotesque',sans-serif;
+}
+h1{
+  font-size:clamp(36px,7vw,48px);
+  margin:9px 0;
+}
+.hero p{
+  color:#eeeaff;
+  max-width:600px;
+  margin:0;
+}
+.container{
+  padding:28px 20px 45px;
+}
+.section{margin-bottom:30px}
+.section-title{
+  color:var(--indigo);
+  font-size:22px;
+  margin:0 0 14px;
+}
+.section-title:after{
+  content:"";
+  display:block;
+  width:45px;
+  height:4px;
+  background:var(--gold);
+  border-radius:5px;
+  margin-top:8px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:14px;
+}
+.card h3{
+  color:var(--indigo);
+  margin:0 0 12px;
+  font-size:19px;
+}
+label{
+  display:block;
+  font-size:14px;
+  font-weight:700;
+  margin:12px 0 5px;
+}
+input,textarea{
+  width:100%;
+  padding:12px;
+  background:var(--cream);
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:var(--dark);
+  font:inherit;
+  outline:none;
+}
+input:focus,textarea:focus{
+  border-color:var(--indigo);
+}
+textarea{
+  min-height:95px;
+  resize:vertical;
+}
+button{
+  border:0;
+  background:var(--indigo);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  font:600 14px 'Figtree',sans-serif;
+  cursor:pointer;
+}
+button:hover{background:#40358b}
+.gold-btn{
+  background:var(--gold);
+  color:var(--dark);
+}
+.gold-btn:hover{background:#dda000}
+.small{
+  color:#77718a;
+  font-size:13px;
+}
+.exam-item{
+  background:var(--cream);
+  border-left:4px solid var(--gold);
+  border-radius:7px;
+  padding:12px;
+  margin:10px 0;
+}
+.exam-item strong{color:var(--indigo)}
+.delete-btn{
+  background:#f3eafa;
+  color:#5a286f;
+  padding:7px 10px;
+  margin-top:8px;
+}
+.day-card{
+  background:var(--cream);
+  border-left:4px solid var(--indigo);
+  border-radius:8px;
+  padding:14px;
+  margin:12px 0;
+}
+.day-head{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:9px;
+}
+.day-head strong{color:var(--indigo)}
+.topic{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-top:1px solid #e9e4f1;
+  padding:8px 0;
+  font-weight:500;
+  margin:0;
+}
+.topic input{
+  width:18px;
+  height:18px;
+  accent-color:var(--indigo);
+}
+.topic.done span{
+  text-decoration:line-through;
+  color:#888;
+}
+.progress-track{
+  width:100%;
+  height:11px;
+  background:#eeeaf5;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  transition:width .2s;
+}
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:17px;
+}
+.stat{
+  background:var(--cream);
+  border-radius:10px;
+  padding:14px;
+  text-align:center;
+}
+.stat strong{
+  display:block;
+  color:var(--indigo);
+  font:700 25px 'Bricolage Grotesque',sans-serif;
+}
+.empty{
+  color:#77718a;
+  font-size:14px;
+}
+footer{
+  background:var(--indigo);
+  color:white;
+  text-align:center;
+  padding:23px 15px;
+  font-size:13px;
+}
+footer a{
+  color:var(--gold);
+  text-decoration:none;
+}
+@media(max-width:550px){
+  header{padding:19px 17px 32px}
+  .container{padding:23px 16px 35px}
+  .card{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="brand">
+    <img src="logo.png" alt="Logo">
+    <span>Lawanya Swami</span>
+  </div>
+  <a class="back" href="index.html">← Back to Home</a>
+</nav>
+
+<div class="hero">
+  <div class="tag">STUDENT PROJECT · 2025</div>
+  <h1>Study Planner</h1>
+  <p>Turn exam dates into a daily revision schedule.</p>
+</div>
+</header>
+
+<main class="container">
+
+<section class="section">
+<h2 class="section-title">1. Add Your Exams</h2>
+<div class="card">
+  <h3>Create Your Study Plan</h3>
+
+  <label for="subject">Subject</label>
+  <input id="subject" placeholder="Enter subject name">
+
+  <label for="examDate">Exam Date</label>
+  <input id="examDate" type="date">
+
+  <label for="topics">Topics (one per line)</label>
+  <textarea id="topics" placeholder="Laws of Motion&#10;Work, Energy and Power&#10;Rotational Motion"></textarea>
+
+  <button class="gold-btn" id="addExam">+ Add Exam</button>
+  <p class="small" id="message" aria-live="polite"></p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">2. Your Revision Schedule</h2>
+<div class="card">
+  <div id="schedule">
+    <p class="empty">Add an exam to generate your revision schedule.</p>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">3. Study Progress</h2>
+<div class="card">
+  <div class="stats">
+    <div class="stat">
+      <strong id="total">0</strong>
+      <span class="small">Total Topics</span>
+    </div>
+    <div class="stat">
+      <strong id="completed">0</strong>
+      <span class="small">Completed</span>
+    </div>
+  </div>
+  <div class="day-head">
+    <strong id="percentage">0% Completed</strong>
+    <span class="small" id="count">0 of 0 topics</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="bar"></div>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">4. Your Added Exams</h2>
+<div class="card">
+  <div id="examList">
+    <p class="empty">No exams added yet.</p>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Lawanya Swami</p>
+<p>Student Portfolio · Study Planner Project</p>
+<a href="index.html">← Back to Portfolio</a>
+</footer>
+
+<script>
+const KEY="lawanya-study-planner-v1";
+let exams=[];
+
+try{
+  exams=JSON.parse(localStorage.getItem(KEY)||"[]");
+  if(!Array.isArray(exams)) exams=[];
+}catch(e){exams=[];}
+
+const el=id=>document.getElementById(id);
+
+function dateString(date){
+  return [
+    date.getFullYear(),
+    String(date.getMonth()+1).padStart(2,"0"),
+    String(date.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function displayDate(value){
+  return new Date(value+"T00:00:00").toLocaleDateString(
+    "en-IN",{day:"numeric",month:"short",year:"numeric"}
+  );
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(exams));
+}
+
+function addExam(){
+  const subject=el("subject").value.trim();
+  const date=el("examDate").value;
+  const topics=el("topics").value
+    .split("\n").map(x=>x.trim()).filter(Boolean);
+
+  el("message").textContent="";
+
+  if(!subject||!date||!topics.length){
+    el("message").textContent=
+      "Please fill all fields and add at least one topic.";
+    return;
+  }
+
+  if(date<dateString(new Date())){
+    el("message").textContent="Choose today or a future date.";
+    return;
+  }
+
+  exams.push({
+    id:Date.now().toString()+Math.random().toString(16).slice(2),
+    subject,
+    date,
+    topics:topics.map((name,i)=>({
+      id:i,name,done:false
+    }))
+  });
+
+  el("subject").value="";
+  el("examDate").value="";
+  el("topics").value="";
+  el("message").textContent="Your exam has been added!";
+
+  save();
+  render();
+}
+
+function removeExam(id){
+  exams=exams.filter(x=>x.id!==id);
+  save();
+  render();
+}
+
+function toggleTopic(examId,topicId,checked){
+  const exam=exams.find(x=>x.id===examId);
+  if(!exam)return;
+  const topic=exam.topics.find(x=>x.id===topicId);
+  if(!topic)return;
+  topic.done=checked;
+  save();
+  render();
+}
+
+function makeSchedule(exam){
+  const today=new Date();
+  today.setHours(0,0,0,0);
+  const end=new Date(exam.date+"T00:00:00");
+
+  const days=Math.max(
+    1,Math.floor((end-today)/86400000)+1
+  );
+
+  return exam.topics.map((topic,index)=>{
+    const offset=Math.min(
+      days-1,Math.floor(index*days/exam.topics.length)
+    );
+    const date=new Date(today);
+    date.setDate(today.getDate()+offset);
+    return {topic,date:dateString(date)};
+  });
+}
+
+function makeElement(tag,className,text){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  if(text!==undefined)node.textContent=text;
+  return node;
+}
+
+function render(){
+  const schedule=el("schedule");
+  const examList=el("examList");
+  schedule.replaceChildren();
+  examList.replaceChildren();
+
+  let total=0,completed=0;
+
+  if(!exams.length){
+    schedule.append(makeElement("p","empty",
+      "Add an exam to generate your revision schedule."));
+    examList.append(makeElement("p","empty","No exams added yet."));
+  }
+
+  exams.forEach(exam=>{
+    const examTitle=makeElement("h3","",exam.subject);
+    examTitle.style.color="#2A1F7A";
+    schedule.append(examTitle);
+
+    const groups={};
+    makeSchedule(exam).forEach(item=>{
+      if(!groups[item.date])groups[item.date]=[];
+      groups[item.date].push(item.topic);
+    });
+
+    Object.entries(groups).forEach(([date,topics])=>{
+      const day=makeElement("div","day-card");
+      const head=makeElement("div","day-head");
+      head.append(
+        makeElement("strong","",displayDate(date)),
+        makeElement("span","small",exam.subject)
+      );
+      day.append(head);
+
+      topics.forEach(topic=>{
+        total++;
+        if(topic.done)completed++;
+
+        const label=makeElement(
+          "label","topic"+(topic.done?" done":"")
+        );
+        const check=makeElement("input");
+        check.type="checkbox";
+        check.checked=topic.done;
+        check.addEventListener("change",()=>{
+          toggleTopic(exam.id,topic.id,check.checked);
+        });
+
+        label.append(check,makeElement("span","",topic.name));
+        day.append(label);
+      });
+      schedule.append(day);
+    });
+
+    const item=makeElement("div","exam-item");
+    item.append(
+      makeElement("strong","",exam.subject),
+      makeElement("p","small",displayDate(exam.date)+" · "+exam.topics.length+" topics")
+    );
+    const del=makeElement("button","delete-btn","Remove Exam");
+    del.addEventListener("click",()=>removeExam(exam.id));
+    item.append(del);
+    examList.append(item);
+  });
+
+  const percent=total?Math.round(completed/total*100):0;
+  el("total").textContent=total;
+  el("completed").textContent=completed;
+  el("percentage").textContent=percent+"% Completed";
+  el("count").textContent=completed+" of "+total+" topics";
+  el("bar").style.width=percent+"%";
+}
+
+el("addExam").addEventListener("click",addExam);
+el("examDate").min=dateString(new Date());
+render();
+</script>
+
+</body>
+</html>
