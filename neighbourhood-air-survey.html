@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2A1F7A">
+<title>Neighbourhood Air Survey | Lawanya Swami</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#FBF9F3;
+  --indigo:#2A1F7A;
+  --dark:#1B1650;
+  --gold:#F2A900;
+  --border:#D9D4EE;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'Figtree',sans-serif;
+  line-height:1.6;
+}
+header{
+  background:var(--indigo);
+  color:white;
+  padding:24px 20px 38px;
+}
+nav,.hero,.container,footer{
+  max-width:850px;
+  margin:auto;
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:700;
+}
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+  background:white;
+  border-radius:9px;
+}
+.back{
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+}
+.hero{padding-top:35px}
+.tag{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+h1,h2,h3{
+  font-family:'Bricolage Grotesque',sans-serif;
+}
+h1{
+  font-size:clamp(34px,7vw,48px);
+  margin:9px 0;
+  line-height:1.15;
+}
+.hero p{color:#eeeaff;max-width:620px}
+.container{padding:28px 20px 45px}
+.section{margin-bottom:30px}
+.section-title{
+  color:var(--indigo);
+  font-size:22px;
+  margin:0 0 14px;
+}
+.section-title:after{
+  content:"";
+  display:block;
+  width:45px;
+  height:4px;
+  background:var(--gold);
+  border-radius:5px;
+  margin-top:8px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:14px;
+}
+.card h3{color:var(--indigo);margin:0 0 12px}
+label{
+  display:block;
+  font-size:14px;
+  font-weight:700;
+  margin:12px 0 5px;
+}
+input,select{
+  width:100%;
+  padding:12px;
+  background:var(--cream);
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:var(--dark);
+  font:inherit;
+}
+input:focus,select:focus{
+  outline:2px solid #2A1F7A33;
+  border-color:var(--indigo);
+}
+button{
+  border:0;
+  background:var(--indigo);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  font:600 14px 'Figtree',sans-serif;
+  cursor:pointer;
+}
+button:hover{background:#40358b}
+.gold-btn{background:var(--gold);color:var(--dark)}
+.gold-btn:hover{background:#dda000}
+.small{font-size:13px;color:#77718a}
+.note{
+  background:#FBF9F3;
+  border-left:4px solid var(--gold);
+  padding:12px;
+  border-radius:7px;
+  font-size:13px;
+}
+.observation{
+  background:var(--cream);
+  border-left:4px solid var(--indigo);
+  border-radius:8px;
+  padding:13px;
+  margin:11px 0;
+}
+.observation strong{color:var(--indigo)}
+.delete-btn{
+  background:#f3eafa;
+  color:#5a286f;
+  padding:7px 10px;
+  margin-top:8px;
+}
+.bar-row{margin:18px 0}
+.bar-label{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:7px;
+}
+.track{
+  height:12px;
+  border-radius:20px;
+  background:#eeeaf5;
+  overflow:hidden;
+}
+.fill{
+  height:100%;
+  width:0;
+  background:var(--gold);
+  border-radius:20px;
+  transition:width .25s;
+}
+.fill.park{background:var(--indigo)}
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.stat{
+  text-align:center;
+  background:var(--cream);
+  border-radius:10px;
+  padding:14px;
+}
+.stat strong{
+  display:block;
+  font:700 25px 'Bricolage Grotesque',sans-serif;
+  color:var(--indigo);
+}
+.empty{font-size:14px;color:#77718a}
+footer{
+  background:var(--indigo);
+  color:white;
+  text-align:center;
+  padding:23px 15px;
+  font-size:13px;
+}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:550px){
+  header{padding:19px 17px 32px}
+  .container{padding:23px 16px 35px}
+  .card{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="brand">
+    <img src="logo.png" alt="Logo">
+    <span>Lawanya Swami</span>
+  </div>
+  <a class="back" href="index.html">← Back to Home</a>
+</nav>
+
+<div class="hero">
+  <div class="tag">STUDENT PROJECT · 2024</div>
+  <h1>Neighbourhood Air Survey</h1>
+  <p>A student survey and charts comparing dust levels near roads and parks.</p>
+</div>
+</header>
+
+<main class="container">
+
+<section class="section">
+<h2 class="section-title">1. Introduction</h2>
+<div class="card">
+<p>
+The Neighbourhood Air Survey is a student project that
+observes and compares dust levels at different locations
+such as roadsides and parks. It helps us understand how
+surroundings may affect local air quality.
+</p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">2. Objective</h2>
+<div class="card">
+<ul>
+<li>Observe dust levels in different neighbourhood locations.</li>
+<li>Compare roadside and park observations.</li>
+<li>Organize survey data in a simple format.</li>
+<li>Present observations using visual charts.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">3. Survey Method</h2>
+<div class="card">
+<h3>How the Survey Works</h3>
+<div class="observation">
+<strong>Step 1 — Select Locations</strong>
+<p class="small">Choose locations near roads and parks.</p>
+</div>
+<div class="observation">
+<strong>Step 2 — Observe Dust</strong>
+<p class="small">Record a consistent observation-based dust score from 1 to 10.</p>
+</div>
+<div class="observation">
+<strong>Step 3 — Record Results</strong>
+<p class="small">Enter the location, type and observed score in the survey.</p>
+</div>
+<div class="observation">
+<strong>Step 4 — Compare</strong>
+<p class="small">View the average scores for roadsides and parks.</p>
+</div>
+<p class="note">
+This is a simple observation-based student survey,
+not a scientific air-quality measurement. Scores are
+subjective and should be recorded consistently.
+</p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">4. Add Survey Observation</h2>
+<div class="card">
+<h3>Enter Your Survey Data</h3>
+
+<label for="location">Location Name</label>
+<input id="location" placeholder="e.g. Main Road or City Park">
+
+<label for="type">Location Type</label>
+<select id="type">
+<option value="">Select location type</option>
+<option value="Roadside">Roadside</option>
+<option value="Park">Park</option>
+</select>
+
+<label for="score">Observed Dust Level (1–10)</label>
+<input id="score" type="number" min="1" max="10" step="1" placeholder="Enter score from 1 to 10">
+
+<button class="gold-btn" id="addButton">+ Add Observation</button>
+<p id="message" class="small" aria-live="polite"></p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">5. Survey Records</h2>
+<div class="card">
+<div id="records">
+<p class="empty">No observations added yet.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">6. Dust Level Comparison</h2>
+<div class="card">
+<h3>Average Observed Dust Score</h3>
+<p class="small">Comparison of the observations you have entered.</p>
+
+<div class="bar-row">
+<div class="bar-label">
+<span>Roadside</span>
+<strong id="roadValue">No data</strong>
+</div>
+<div class="track">
+<div class="fill" id="roadBar"></div>
+</div>
+</div>
+
+<div class="bar-row">
+<div class="bar-label">
+<span>Park</span>
+<strong id="parkValue">No data</strong>
+</div>
+<div class="track">
+<div class="fill park" id="parkBar"></div>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat">
+<strong id="total">0</strong>
+<span class="small">Total Observations</span>
+</div>
+<div class="stat">
+<strong id="locations">0</strong>
+<span class="small">Locations</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">7. Conclusion</h2>
+<div class="card">
+<p>
+This survey helps students organize and compare dust
+observations from roadsides and parks. The collected
+data can help us think about the importance of clean
+surroundings and environmental awareness.
+</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Lawanya Swami</p>
+<p>Student Portfolio · Neighbourhood Air Survey</p>
+<a href="index.html">← Back to Portfolio</a>
+</footer>
+
+<script>
+const KEY="lawanya-neighbourhood-survey-v1";
+let records=[];
+
+try{
+  records=JSON.parse(localStorage.getItem(KEY)||"[]");
+  if(!Array.isArray(records))records=[];
+}catch(error){
+  records=[];
+}
+
+const el=id=>document.getElementById(id);
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(records));
+}
+
+function addObservation(){
+  const location=el("location").value.trim();
+  const type=el("type").value;
+  const score=Number(el("score").value);
+
+  el("message").textContent="";
+
+  if(!location||!type||el("score").value===""){
+    el("message").textContent="Please fill in all fields.";
+    return;
+  }
+
+  if(!Number.isInteger(score)||score<1||score>10){
+    el("message").textContent="Enter a whole number from 1 to 10.";
+    return;
+  }
+
+  records.push({
+    id:Date.now().toString()+Math.random().toString(16).slice(2),
+    location,
+    type,
+    score
+  });
+
+  el("location").value="";
+  el("type").value="";
+  el("score").value="";
+  el("message").textContent="Observation added successfully!";
+
+  save();
+  render();
+}
+
+function removeRecord(id){
+  records=records.filter(record=>record.id!==id);
+  save();
+  render();
+}
+
+function average(type){
+  const items=records.filter(record=>record.type===type);
+  if(!items.length)return null;
+  return items.reduce((sum,item)=>sum+item.score,0)/items.length;
+}
+
+function render(){
+  const list=el("records");
+  list.replaceChildren();
+
+  if(records.length===0){
+    const empty=document.createElement("p");
+    empty.className="empty";
+    empty.textContent="No observations added yet.";
+    list.append(empty);
+  }
+
+  records.forEach(record=>{
+    const item=document.createElement("div");
+    item.className="observation";
+
+    const title=document.createElement("strong");
+    title.textContent=record.location;
+
+    const detail=document.createElement("p");
+    detail.className="small";
+    detail.textContent=record.type+" · Dust score: "+record.score+"/10";
+
+    const remove=document.createElement("button");
+    remove.className="delete-btn";
+    remove.textContent="Remove";
+    remove.type="button";
+    remove.addEventListener("click",()=>removeRecord(record.id));
+
+    item.append(title,detail,remove);
+    list.append(item);
+  });
+
+  const road=average("Roadside");
+  const park=average("Park");
+
+  el("roadValue").textContent=road===null?"No data":road.toFixed(1)+"/10";
+  el("parkValue").textContent=park===null?"No data":park.toFixed(1)+"/10";
+
+  el("roadBar").style.width=road===null?"0%":(road*10)+"%";
+  el("parkBar").style.width=park===null?"0%":(park*10)+"%";
+
+  el("total").textContent=records.length;
+  el("locations").textContent=
+    new Set(records.map(r=>r.location.toLowerCase())).size;
+}
+
+el("addButton").addEventListener("click",addObservation);
+render();
+</script>
+
+</body>
+</html>
