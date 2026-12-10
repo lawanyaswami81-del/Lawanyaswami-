@@ -1,12 +1,14 @@
+
 {
   "name": "Lawanya Portfolio",
   "short_name": "Lawanya",
   "description": "My personal portfolio and projects",
-  "start_url": "/Lawanyaswami-/",
+  "start_url": "/Lawanyaswami-/?source=pwa",
   "scope": "/Lawanyaswami-/",
   "display": "standalone",
-  "background_color": "#f8f3e9",
-  "theme_color": "#25234b",
+  "orientation": "portrait",
+  "background_color": "#FBF9F3",
+  "theme_color": "#2A1F7A",
   "icons": [
     {
       "src": "/Lawanyaswami-/logo.png",
