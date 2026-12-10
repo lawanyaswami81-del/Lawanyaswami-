@@ -90,6 +90,58 @@ footer .wrap{border-top:1px solid rgba(255,248,230,.25);padding-top:1.25rem}
 </head>
 
 <body>
+  
+<script>
+(function () {
+  const isApp =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if (!isApp) return;
+
+  const splash = document.createElement("div");
+
+  splash.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:#2A1F7A;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#FFF8E6;
+    font-family:system-ui,sans-serif;
+    opacity:1;
+    transition:opacity .4s ease;
+  `;
+
+  splash.innerHTML = `
+    <img src="logo.png" alt="Lawanya Logo"
+      style="width:112px;height:112px;object-fit:contain;
+      border-radius:18px;margin-bottom:22px;">
+    <div style="font-size:30px;font-weight:800;letter-spacing:2px;">
+      LAWANYA
+    </div>
+    <div style="font-size:17px;font-weight:600;
+      color:#F2A900;margin-top:9px;">
+      By Lawanya
+    </div>
+    <div style="font-size:11px;letter-spacing:2px;
+      margin-top:12px;opacity:.8;">
+      PORTFOLIO & PROJECTS
+    </div>
+  `;
+
+  document.body.appendChild(splash);
+
+  setTimeout(() => {
+    splash.style.opacity = "0";
+    setTimeout(() => splash.remove(), 450);
+  }, 1400);
+})();
+</script>
+
 <header class="hero">
   <div class="wrap">
     <div class="top">
