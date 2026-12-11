@@ -92,6 +92,7 @@ footer .wrap{border-top:1px solid rgba(255,248,230,.25);padding-top:1.25rem}
 <body>
   
 
+
 <script>
 (function () {
   const isApp =
@@ -100,7 +101,7 @@ footer .wrap{border-top:1px solid rgba(255,248,230,.25);padding-top:1.25rem}
 
   if (!isApp) return;
 
-  // Do not show the splash again during this app session
+  // Show splash only once per app session
   if (sessionStorage.getItem("lawanyaSplashShown") === "yes") {
     return;
   }
@@ -147,10 +148,47 @@ footer .wrap{border-top:1px solid rgba(255,248,230,.25);padding-top:1.25rem}
 
   document.body.appendChild(splash);
 
-  setTimeout(() => {
+  let finished = false;
+
+  function closeSplash() {
+    if (finished) return;
+    finished = true;
+
     splash.style.opacity = "0";
-    setTimeout(() => splash.remove(), 450);
-  }, 1400);
+
+    setTimeout(() => {
+      splash.remove();
+    }, 450);
+  }
+
+  // Natural male voice using Android's available English voice
+  function speakWelcome() {
+    if (!("speechSynthesis" in window)) {
+      closeSplash();
+      return;
+    }
+
+    const message = new SpeechSynthesisUtterance(
+      "Welcome to the app made by Lawanya the Great. Now explore the portfolios!"
+    );
+
+    message.lang = "en-IN";
+    message.rate = 0.95;
+    message.pitch = 0.9;
+    message.volume = 1;
+
+    message.onend = closeSplash;
+    message.onerror = closeSplash;
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(message);
+
+    // Fallback in case speech does not finish
+    setTimeout(closeSplash, 8000);
+  }
+
+  // Wait briefly for the splash screen to appear
+  setTimeout(speakWelcome, 500);
 
 })();
 </script>
