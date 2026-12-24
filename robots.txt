@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://lawanyaswami81-del.github.io/Lawanyaswami-/sitemap.xml
